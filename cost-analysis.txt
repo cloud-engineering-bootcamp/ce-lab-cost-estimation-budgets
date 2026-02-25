@@ -1,0 +1,148 @@
+===================================================
+AWS COST ANALYSIS — cost-analysis.txt
+Student: Rix
+Region: US East (N. Virginia)
+Date: February 2026
+===================================================
+
+----------------------------------------------------
+SCENARIO 1 — BASELINE CONFIGURATION
+----------------------------------------------------
+
+Service           | Config                          | Est. Monthly Cost
+------------------|---------------------------------|------------------
+EC2 t3.medium     | On-Demand, Linux, 730 hrs/mo    | $30.37
+RDS db.t3.micro   | MySQL, Single-AZ, 20GB SSD      | $15.00
+S3 Standard       | 100GB, 10K PUT, 100K GET        | $2.30
+Data Transfer     | 500GB outbound                  | $45.00
+------------------|---------------------------------|------------------
+TOTAL             |                                 | $92.67/month
+
+Calculator Link: [paste here]
+
+----------------------------------------------------
+SCENARIO 2 — OPTIMIZED CONFIGURATION
+----------------------------------------------------
+
+Service               | Config                              | Est. Monthly Cost
+----------------------|-------------------------------------|------------------
+EC2 t3.small          | On-Demand, Linux, ~260 hrs/mo       | $5.47
+RDS db.t3.micro       | MySQL, Single-AZ, 20GB SSD (same)   | $15.00
+S3 Intelligent-Tiering| 100GB, 10K PUT, 100K GET            | $2.30
+Data Transfer         | 500GB outbound (same)               | $45.00
+----------------------|-------------------------------------|------------------
+TOTAL                 |                                     | $67.77/month
+
+Calculator Link: [paste here]
+
+----------------------------------------------------
+COST COMPARISON SUMMARY
+----------------------------------------------------
+
+Scenario 1 Total:    $92.67/month
+Scenario 2 Total:    $67.77/month
+Monthly Savings:     $24.90
+Annual Savings:      $298.80
+Savings Percentage:  ~26.9%
+
+----------------------------------------------------
+KEY FINDINGS
+----------------------------------------------------
+
+1. MOST EXPENSIVE SERVICE
+   Data Transfer ($45.00/month) is the biggest cost in both scenarios.
+   500GB outbound egress at $0.09/GB after first 1GB free tier.
+   This cost does NOT change between scenarios.
+
+2. BIGGEST OPTIMIZATION LEVER
+   EC2 instance change from t3.medium to t3.small + business hours only:
+   - t3.medium 730 hrs = $30.37
+   - t3.small  260 hrs = $5.47
+   - Saving = $24.90/month from EC2 alone
+
+3. S3 INTELLIGENT-TIERING vs STANDARD
+   Cost is similar at 100GB scale.
+   Intelligent-Tiering benefit increases significantly at higher storage volumes
+   or when data access patterns are unpredictable.
+
+----------------------------------------------------
+TRADE-OFF ANALYSIS
+----------------------------------------------------
+
+Business Hours EC2 Only:
+  PROS:
+  - ~73% reduction in EC2 runtime hours
+  - Good for non-public-facing apps
+  CONS:
+  - App unavailable nights and weekends
+  - Requires automated start/stop (Lambda + EventBridge)
+  - Not suitable for 24/7 public websites
+
+S3 Intelligent-Tiering vs Standard:
+  PROS:
+  - Auto-moves infrequent data to cheaper access tier
+  - No retrieval fees for frequent tier
+  CONS:
+  - Small monitoring fee per object
+  - Best value at larger storage volumes (500GB+)
+
+----------------------------------------------------
+BILLING ALARM CONFIGURATION
+----------------------------------------------------
+
+Alarm Name:     billing-alert-$10
+Threshold:      EstimatedCharges > $10 USD
+SNS Topic:      billing-alerts
+Notification:   Email confirmation sent and confirmed
+CloudWatch:     US East (N. Virginia) — Billing metrics enabled
+
+----------------------------------------------------
+RECOMMENDATIONS FOR FURTHER SAVINGS
+----------------------------------------------------
+
+1. Add CloudFront CDN
+   - Caches content at edge locations
+   - Reduces S3 GET requests and EC2 data transfer
+   - Estimated saving: $10-20/month on 500GB transfer
+   - Bonus: improves website performance
+
+2. RDS Reserved Instance (1-year, no upfront)
+   - Current RDS: ~$15.00/month on-demand
+   - With 1-year RI: ~$9.00/month
+   - Saving: ~$6/month = $72/year
+
+3. S3 Lifecycle Policy
+   - Move objects not accessed in 90 days to S3 Glacier
+   - S3 Standard: $0.023/GB vs Glacier: $0.004/GB
+   - 83% storage cost reduction for archived data
+
+4. EC2 Savings Plan (1-year)
+   - ~20% saving on On-Demand pricing
+   - Flexible across instance types and sizes
+   - Good after 2-3 months of usage data
+
+5. Right-size EC2 with CloudWatch
+   - Monitor CPU utilization for 2 weeks
+   - If avg CPU < 20%, consider t3.micro
+   - Use Compute Optimizer for recommendations
+
+----------------------------------------------------
+CONCLUSION
+----------------------------------------------------
+
+For a production public web application:
+  Recommended: Scenario 1 (Baseline) with CloudFront added
+  CloudFront reduces data transfer cost significantly
+  Auto Scaling handles unpredictable traffic
+
+For an internal/dev environment:
+  Recommended: Scenario 2 (Optimized) is ideal
+  Business hours only, smaller instance, lower cost
+
+Total potential monthly cost with all optimizations: ~$45-55/month
+Compared to Scenario 1 baseline of $92.67/month
+Overall savings potential: ~50%
+
+===================================================
+END OF COST ANALYSIS
+===================================================
