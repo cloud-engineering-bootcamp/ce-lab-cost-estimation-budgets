@@ -1,0 +1,56 @@
+https://calculator.aws/#/estimate?id=a92bd7f8c5cc900917d55f3f39daa0e839f3ce62
+
+
+
+
+
+
+https://calculator.aws/#/estimate?id=e7db015854daac80a93e3107783bd1a67ab0a263
+
+
+
+
+
+Scenario 1:
+
+Monthly Cost: 132,58
+1 year: 1.590,96
+
+Scenario 2:
+
+Monthly Cost: 107,59
+1 year: 1.291,08
+
+
+
+** What's the cost difference?
+
+Cost difference = 24,99/month
+
+** What are the trade-offs?
+
+
+| Aspect            | Scenario 1 (t3.medium, 24/7) | Scenario 2 (t3.small, business hours) |
+| ----------------- | ---------------------------- | ------------------------------------- |
+| **EC2 Cost**      | $30.37                       | $5.41                                 |
+| **RDS Cost**      | $54.86                       | $54.86                                |
+| **S3 Cost**       | $2.35 (Standard)             | $2.32 (Intelligent-Tiering)           |
+| **Data Transfer** | $45.00                       | $45.00                                |
+| **Total Cost**    | **$132.58/month**            | **$107.59/month**                     |
+| **Availability**  | 24/7 uptime                  | Business hours only (~260h/month)     |
+| **Performance**   | Higher (t3.medium)           | Lower (t3.small)                      |
+| **Scalability**   | Better for higher traffic    | Limited capacity                      |
+| **Reliability**   | Always running               | Depends on scheduling                 |
+| **Operations**    | Simple                       | Requires start/stop automation        |
+| **Storage Type**  | S3 Standard                  | S3 Intelligent-Tiering                |
+
+
+
+** When would each scenario be appropriate?
+
+Scenario 1 when your application must be available 24/7 with consistent performance (e.g., public websites or APIs).
+Use Scenario 2 when the application is only needed during business hours and cost savings are a priority (e.g., internal tools or dev environments).
+
+
+
+
