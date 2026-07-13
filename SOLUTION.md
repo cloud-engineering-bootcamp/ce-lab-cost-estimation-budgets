@@ -1,4 +1,4 @@
-# Lab M1.04 - Cloud Cost Estimation and Budgets
+# Lab M1.04 - Cloud Cost Estimation and Budgets - Pragash KUMARAVEL
 
 **Repository:** [https://github.com/cloud-engineering-bootcamp/ce-lab-cost-estimation-budgets](https://github.com/cloud-engineering-bootcamp/ce-lab-cost-estimation-budgets)
 
@@ -109,6 +109,7 @@ Cloud costs can spiral out of control quickly if not monitored. In this lab, you
    - Copy the link
 
 **Expected outcome:** Total monthly cost estimate around $70-90/month.
+The outcome monthly cost is around $65
 
 ---
 
@@ -134,6 +135,7 @@ Now create a second estimate with cost optimizations:
 4. Save this estimate as well
 
 **Document your findings in a text file:** `cost-analysis.txt`
+Total monthy cost is around $67
 
 ---
 
@@ -244,9 +246,16 @@ Now create a second estimate with cost optimizations:
 Create a document `SOLUTION.md` with:
 
 **1. Cost Estimates:**
-- Link to Scenario 1 (baseline) estimate
-- Link to Scenario 2 (optimized) estimate
+- Link to Scenario 1 (baseline) estimate > https://calculator.aws/#/estimate
+- Link to Scenario 2 (optimized) estimate > https://calculator.aws/#/estimate
 - Comparison table showing cost differences
+Item          Scenario 1 (Baseline)   Scenario 2 (Optimized)   Difference
+------------------------------------------------------------------------
+EC2           $48.43/month            $50.42/month             +$1.99
+RDS           $14.71/month            $14.71/month             $0.00
+S3            $2.35/month             $2.32/month              -$0.03
+------------------------------------------------------------------------
+Total         $65.49/month            $67.45/month             +$1.96
 
 **2. Screenshots:**
 - Pricing Calculator estimate (both scenarios)
@@ -257,11 +266,15 @@ Create a document `SOLUTION.md` with:
 Answer these questions:
 
 - **What service is the most expensive in Scenario 1?**
+EC2 is most expensive service $48.43/month, due to outbound data transfer 
 - **How much money did you save in Scenario 2? What percentage savings?**
+cost $1.96/month MORE than Scenario 1 due to using a smaller instance (t3.small) 
 - **What are the trade-offs of running the EC2 instance only during business hours?**
+Saves compute cost, but the site is unavailable outside business hours, needs automation to stop/start it, and EBS storage still gets billed even when stopped.
 - **If your website has unpredictable traffic, which pricing model would you use and why?**
+On-Demand pricing, since it offers flexibility with no commitment. Pairing it with Auto Scaling handles traffic spikes automatically without over-provisioning.
 - **How would you further optimize costs without impacting performance?**
-
+Use CloudFront to cut data transfer costs, S3 lifecycle policies for cold storage, right-size RDS, add Auto Scaling for EC2, and use Reserved Instances/Savings Plans for steady baseline load.
 ---
 
 ## Submission
