@@ -1,0 +1,19 @@
+=> Cost Difference
+
+    The optimized cost estimation provides a significant cost reduction. It saves approximately $273.12 USD compared to the base estimation by optimizing resource usage and selecting more cost-effective service options.
+
+=> Trade-offs Between Base and Optimized Estimations
+
+      In the base estimation, the Amazon EC2 instance runs continuously 24/7 on an on-demand basis, which increases the overall cost but provides maximum availability.
+
+      In the optimized estimation, the EC2 instance usage is restricted to weekdays only, reducing unnecessary runtime and lowering expenses. However, this approach may reduce availability during non-working days.
+
+      For storage, the optimized estimation uses Amazon S3 Intelligent-Tiering instead of S3 Standard. This helps reduce storage costs by automatically moving data between access tiers based on usage patterns, with no upfront cost.
+
+      The costs for Amazon RDS and Data Transfer services remain the same in both estimations, as no optimization changes were applied to these components.
+
+=> When Each Scenario Is Appropriate
+      - Base Estimation:
+          Suitable for applications that require continuous availability, 24/7 access, and consistent performance, such as production systems, customer-facing applications, and critical business services.
+      - Optimized Estimation:
+          Suitable for development, testing, educational, or non-critical workloads where resources are not required continuously. It is ideal when cost efficiency is a priority and temporary downtime during non-working periods is acceptable.
